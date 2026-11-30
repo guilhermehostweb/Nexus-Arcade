@@ -1,3 +1,4 @@
+
 # NEXUS ARCADE
 
 Catálogo de jogos **somente front-end**, criado como projeto acadêmico. Não há backend, banco de dados, login, carrinho ou checkout: todos os jogos vêm de um arquivo mock local e as interações do usuário são guardadas no `localStorage`.
@@ -109,3 +110,4 @@ src/
 - Gráfico comparativo com radar dos critérios.
 - Exportar/importar a lista de desejos em JSON.
 - Testes unitários dos hooks de filtro e do cálculo do quiz.
+

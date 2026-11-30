@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f1f4ef;
+    --bg-deep: #e5ebe3;
+    --panel: #ffffff;
+    --panel-soft: #f7f9f5;
+    --text: #10161d;
+    --muted: #5d6a74;
+    --line: #d7dfd6;
+    --cyan: #087b75;
+    --lime: #6f9600;
+    --magenta: #b32a79;
+    --shadow: 0 18px 50px -32px rgba(10, 30, 40, 0.55);
+  }
+
+  .dark {
+    --bg: #080b14;
+    --bg-deep: #04060c;
+    --panel: #101724;
+    --panel-soft: #0c1220;
+    --text: #f1f6f5;
+    --muted: #98a6b5;
+    --line: #263349;
+    --cyan: #43f3e4;
+    --lime: #c8ff3d;
+    --magenta: #ff4fc8;
+    --shadow: 0 24px 70px -34px rgba(0, 0, 0, 0.9);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display uppercase tracking-wide;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--lime);
+    color: #080b14;
+  }
+
+  input[type='range'] {
+    accent-color: var(--lime);
+  }
+}
+
+@layer components {
+  .app-shell {
+    color: var(--text);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% -10%, color-mix(in srgb, var(--cyan) 18%, transparent), transparent 34rem),
+      radial-gradient(circle at 98% 8%, color-mix(in srgb, var(--magenta) 13%, transparent), transparent 30rem),
+      linear-gradient(180deg, transparent 0, var(--bg-deep) 100%);
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    color: var(--text);
+  }
+
+  .panel-soft {
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .text-muted {
+    color: var(--muted);
+  }
+
+  .border-soft {
+    border-color: var(--line);
+  }
+
+  .text-neon {
+    color: var(--cyan);
+  }
+
+  .text-acid {
+    color: var(--lime);
+  }
+
+  .text-pink {
+    color: var(--magenta);
+  }
+
+  .bg-neon {
+    background-color: var(--cyan);
+  }
+
+  .bg-acid {
+    background-color: var(--lime);
+  }
+
+  .card-cut {
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 text-sm font-semibold transition-all duration-200;
+  }
+
+  .btn-primary {
+    background: var(--lime);
+    color: #080b14;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--lime) 60%, transparent);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: color-mix(in srgb, var(--panel) 80%, transparent);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+    background: color-mix(in srgb, var(--cyan) 10%, var(--panel));
+    border: 1px solid color-mix(in srgb, var(--cyan) 26%, var(--line));
+    color: var(--text);
+  }
+
+  .input {
+    @apply w-full rounded-sm px-3 py-2.5 text-sm transition-colors;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan) 18%, transparent);
+  }
+
+  .field-label {
+    @apply mb-2 block text-[11px] font-bold uppercase tracking-[0.18em];
+    color: var(--muted);
+  }
+
+  .section-kicker {
+    @apply text-[11px] font-bold uppercase tracking-[0.32em] text-neon;
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--panel-soft) 25%,
+      color-mix(in srgb, var(--cyan) 12%, var(--panel)) 50%,
+      var(--panel-soft) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+
+  .scanline {
+    position: relative;
+  }
+
+  .scanline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      color-mix(in srgb, var(--cyan) 5%, transparent) 4px
+    );
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

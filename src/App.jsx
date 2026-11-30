@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { HashRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from './hooks/useTheme'
 import { GamesProvider } from './hooks/useGames'
 import { FavoritesProvider } from './hooks/useFavorites'
@@ -15,7 +15,7 @@ import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ThemeProvider>
         <GamesProvider>
           <FavoritesProvider>
@@ -36,6 +36,6 @@ export default function App() {
           </FavoritesProvider>
         </GamesProvider>
       </ThemeProvider>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
